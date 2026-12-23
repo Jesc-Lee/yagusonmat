@@ -4490,11 +4490,11 @@ var Engine = (function () {
     var text = T(duelName(G.cfg) + ' 상대로 ' + fmt(score) + '점 냈어. 너는 몇 점?');
     track('share');
     function copy() {
-      $('sh-text').value = text + '\n' + url; $('sharebox').hidden = false;
+      $('sh-text').value = text + url; $('sharebox').hidden = false;
       var ok = function () { $('sh-msg').textContent = '복사했어요. 친구에게 붙여 넣으세요'; }, no = function () { $('sh-msg').textContent = '아래 글을 길게 눌러 복사하세요'; $('sh-text').focus(); $('sh-text').select(); };
       try { navigator.clipboard.writeText($('sh-text').value).then(ok, no); } catch (e) { no(); }
     }
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ text: text, url: url }).then(function () { track('share-sent'); }, function (e) { if (!e || e.name !== 'AbortError') copy(); }); }
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ text: text + url }).then(function () { track('share-sent'); }, function (e) { if (!e || e.name !== 'AbortError') copy(); }); }
     else copy();
   }
   // 앱 안내: 안드로이드·PC는 스토어, 아이폰은 아직 앱이 없다고 알림. 어디서 눌렀는지는 설치 경로(utm)로 남김
