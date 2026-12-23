@@ -4454,7 +4454,7 @@ var Engine = (function () {
   // 방문·완료·공유 수만 셈(GoatCounter: 쿠키·개인정보 없음). 코드가 없으면 아무것도 보내지 않음
   function track(name) { send(name); var st = { visit: 'visit', share: 'share', store: 'store' }[name] || (/^(start|done)-/.exec(name) || [])[1]; if (SRC && st) send('src-' + SRC + '-' + st); }
   // 어디서 왔는지: 주소 끝 ?threads 처럼 정해 둔 이름만 받음. 처음 온 곳을 기억해 시작·완료·공유·스토어까지 함께 셈. 도전장 링크는 'duel'
-  var SRCS = ['threads', 'youtube', 'insta', 'kakao', 'x', 'blog', 'mlbpark', 'fmkorea', 'dcinside', 'app'], SRC = '';
+  var SRCS = ['threads', 'youtube', 'insta', 'kakao', 'x', 'blog', 'mlbpark', 'fmkorea', 'dcinside', 'dc1', 'dc2', 'dc3', 'dc4', 'reels', 'shorts', 'app'], SRC = '';
   function srcInit() {
     var k = location.search.slice(1).split('&')[0].toLowerCase();
     SRC = D.src || (duelParse(location.hash) ? 'duel' : SRCS.indexOf(k) >= 0 ? k : 'direct'); D.src = SRC; save();
